@@ -2,7 +2,7 @@
 
 A fast, mobile-first web tool for CBSE Class 10 students to convert CGPA to percentage instantly. Built as a single static HTML file — no build tools, no dependencies, no server required.
 
-**Live:** [cbse-calculator.vercel.app](https://cbse-calculator.vercel.app)
+**Live:** [cbse-calculator.vercel.app](https://cbse-grade-calculator.vercel.app/)
 
 ---
 
