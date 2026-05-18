@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>CBSE Class 10 Grade Calculator | CGPA to Percentage Converter</title>
+  <meta name="description" content="Free CBSE Class 10 Grade Calculator. Convert CGPA to percentage instantly. 100% accurate, based on official CBSE formula (CGPA x 9.5)." />
+  <meta name="keywords" content="CBSE grade calculator, CBSE percentage calculator, CGPA to percentage CBSE, Class 10 grade calculator, CBSE CGPA converter" />
+  <meta name="author" content="CBSE Grade Calculator" />
+  <link rel="canonical" href="https://cbse-calculator.vercel.app/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="CBSE Class 10 Grade Calculator | CGPA to Percentage" />
+  <meta property="og:description" content="Convert your CBSE Class 10 CGPA to percentage instantly. Free, fast, and accurate." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cbse-calculator.vercel.app/" />
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7671968266074650" crossorigin="anonymous"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f5f3ee;
+      --card:      #ffffff;
+      --indigo:    #3730a3;
+      --indigo-d:  #1e1b69;
+      --saffron:   #f97316;
+      --saffron-l: #fef3e2;
+      --green:     #16a34a;
+      --green-l:   #dcfce7;
+      --red:       #dc2626;
+      --text:      #1a1a2e;
+      --muted:     #6b7280;
+      --border:    #e5e1d8;
+      --shadow:    0 4px 24px rgba(55,48,163,0.10);
+      --radius:    14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- TOP AD ---- */
+    .ad-wrap {
+      width: 100%;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 90px;
+      padding: 8px 16px;
+    }
+
+    .ad-label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    /* ---- HEADER ---- */
+    header {
+      background: linear-gradient(135deg, var(--indigo-d) 0%, var(--indigo) 60%, #4f46e5 100%);
+      padding: 36px 20px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: rgba(249,115,22,0.18);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 260px; height: 260px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: rgba(249,115,22,0.22);
+      color: #fdba74;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(249,115,22,0.35);
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    header h1 span { color: #fdba74; }
+
+    header p {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 420px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ---- MAIN ---- */
+    main {
+      flex: 1;
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 16px 40px;
+    }
+
+    /* ---- FORMULA INFO ---- */
+    .formula-box {
+      background: var(--saffron-l);
+      border: 1px solid #fed7aa;
+      border-left: 4px solid var(--saffron);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 0.84rem;
+      color: #92400e;
+      line-height: 1.6;
+    }
+
+    .formula-box strong { color: #78350f; }
+
+    .grade-table-toggle {
+      background: none; border: none;
+      color: var(--indigo);
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 0;
+    }
+
+    .grade-ref {
+      display: none;
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+
+    .grade-ref.open { display: block; }
+
+    .grade-ref table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .grade-ref th {
+      background: var(--indigo);
+      color: #fff;
+      padding: 7px 10px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .grade-ref td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #fed7aa;
+      color: #78350f;
+    }
+
+    .grade-ref tr:last-child td { border-bottom: none; }
+
+    /* ---- CARD ---- */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--indigo-d);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px; height: 18px;
+      background: var(--saffron);
+      border-radius: 2px;
+    }
+
+    /* ---- GRADE INPUTS ---- */
+    .subject-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .subject-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .subject-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .subject-label span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 36px 10px 14px;
+      font-size: 0.9rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      color: var(--text);
+      min-width: 110px;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(55,48,163,0.12);
+    }
+
+    select.selected {
+      border-color: var(--green);
+      background-color: var(--green-l);
+    }
+
+    /* Grade point badge next to select */
+    .gp-badge {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--indigo);
+      background: #ede9fe;
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-top: 4px;
+    }
+
+    /* ---- BUTTONS ---- */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), #4f46e5);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(55,48,163,0.35);
+    }
+
+    .btn-primary:hover { box-shadow: 0 6px 20px rgba(55,48,163,0.45); }
+
+    .btn-reset {
+      background: #f3f4f6;
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      flex: 0 0 auto;
+      padding: 13px 20px;
+    }
+
+    .btn-reset:hover { background: #e5e7eb; }
+
+    /* ---- ERROR ---- */
+    #error-msg {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--red);
+      color: var(--red);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-top: 16px;
+    }
+
+    /* ---- RESULTS ---- */
+    #results {
+      display: none;
+      animation: fadeUp 0.4s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-header {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--indigo-d);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .result-header::before {
+      content: '';
+      display: inline-block;
+      width: 4px; height: 18px;
+      background: var(--green);
+      border-radius: 2px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .result-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      border: 1.5px solid var(--border);
+    }
+
+    .result-box .val {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--indigo-d);
+      line-height: 1.1;
+    }
+
+    .result-box .lbl {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    .result-box.accent .val { color: var(--saffron); }
+
+    .division-box {
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      border: 1.5px solid;
+    }
+
+    .division-box.distinction {
+      background: #fef9ec;
+      border-color: #fcd34d;
+    }
+
+    .division-box.first {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .division-box.second {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .division-box.pass {
+      background: #f9fafb;
+      border-color: #d1d5db;
+    }
+
+    .division-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .distinction .division-icon { background: #fef08a; color: #854d0e; }
+    .first .division-icon        { background: #bbf7d0; color: #166534; }
+    .second .division-icon       { background: #bfdbfe; color: #1e40af; }
+    .pass .division-icon         { background: #e5e7eb; color: #374151; }
+
+    .division-text .div-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .division-text .div-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .disclaimer {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px 0 4px;
+    }
+
+    /* Copy button */
+    .btn-copy {
+      width: 100%;
+      padding: 12px;
+      background: var(--bg);
+      border: 1.5px dashed var(--indigo);
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--indigo);
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.2s;
+    }
+
+    .btn-copy:hover { background: #ede9fe; }
+
+    /* ---- INFO SECTION ---- */
+    .info-section {
+      margin-top: 4px;
+    }
+
+    .info-section h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--indigo-d);
+      margin-bottom: 10px;
+    }
+
+    .info-section p, .info-section li {
+      font-size: 0.85rem;
+      color: #374151;
+      line-height: 1.7;
+    }
+
+    .info-section ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    footer a { color: var(--indigo); text-decoration: none; }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 420px) {
+      .card { padding: 20px 16px; }
+      .result-grid { grid-template-columns: 1fr 1fr; }
+      .result-box .val { font-size: 1.5rem; }
+      .btn { font-size: 0.82rem; padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP AD -->
+  <div class="ad-wrap">
+    <div>
+      <div class="ad-label">ADVERTISEMENT</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7671968266074650"
+           data-ad-slot="8669740813"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-badge">CBSE OFFICIAL FORMULA</div>
+    <h1>CBSE Class 10<br><span>Grade Calculator</span></h1>
+    <p>Convert your CGPA to percentage instantly. Enter your 5 subject grades below.</p>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- FORMULA INFO -->
+    <div class="formula-box">
+      <strong>How it works:</strong> Enter your grades for 5 main subjects. We calculate your
+      CGPA (sum of grade points / 5), then multiply by 9.5 to get your approximate percentage.
+      <br>
+      <strong>Formula:</strong> Percentage = CGPA x 9.5 &nbsp;|&nbsp; As per CBSE official guidelines.
+      <br>
+      <button class="grade-table-toggle" onclick="toggleRef(this)" aria-expanded="false">
+        View grade points table
+      </button>
+      <div class="grade-ref" id="grade-ref">
+        <table>
+          <thead>
+            <tr><th>Grade</th><th>Grade Points</th><th>Marks Range</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A1</td><td>10</td><td>91 - 100</td></tr>
+            <tr><td>A2</td><td>9</td><td>81 - 90</td></tr>
+            <tr><td>B1</td><td>8</td><td>71 - 80</td></tr>
+            <tr><td>B2</td><td>7</td><td>61 - 70</td></tr>
+            <tr><td>C1</td><td>6</td><td>51 - 60</td></tr>
+            <tr><td>C2</td><td>5</td><td>41 - 50</td></tr>
+            <tr><td>D</td><td>4</td><td>33 - 40</td></tr>
+            <tr><td>E</td><td>0</td><td>Below 33</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CALCULATOR CARD -->
+    <div class="card">
+      <div class="card-title">Enter Your 5 Subject Grades</div>
+
+      <div class="subject-grid">
+        <div class="subject-row">
+          <div>
+            <div class="subject-label">Subject 1 <span>e.g. Mathematics</span></div>
+          </div>
+          <select id="s1" onchange="onGradeChange(this)" aria-label="Subject 1 grade">
+            <option value="">-- Grade --</option>
+            <option value="10">A1 (10)</option>
+            <option value="9">A2 (9)</option>
+            <option value="8">B1 (8)</option>
+            <option value="7">B2 (7)</option>
+            <option value="6">C1 (6)</option>
+            <option value="5">C2 (5)</option>
+            <option value="4">D (4)</option>
+            <option value="0">E (0)</option>
+          </select>
+        </div>
+
+        <div class="subject-row">
+          <div>
+            <div class="subject-label">Subject 2 <span>e.g. Science</span></div>
+          </div>
+          <select id="s2" onchange="onGradeChange(this)" aria-label="Subject 2 grade">
+            <option value="">-- Grade --</option>
+            <option value="10">A1 (10)</option>
+            <option value="9">A2 (9)</option>
+            <option value="8">B1 (8)</option>
+            <option value="7">B2 (7)</option>
+            <option value="6">C1 (6)</option>
+            <option value="5">C2 (5)</option>
+            <option value="4">D (4)</option>
+            <option value="0">E (0)</option>
+          </select>
+        </div>
+
+        <div class="subject-row">
+          <div>
+            <div class="subject-label">Subject 3 <span>e.g. Social Science</span></div>
+          </div>
+          <select id="s3" onchange="onGradeChange(this)" aria-label="Subject 3 grade">
+            <option value="">-- Grade --</option>
+            <option value="10">A1 (10)</option>
+            <option value="9">A2 (9)</option>
+            <option value="8">B1 (8)</option>
+            <option value="7">B2 (7)</option>
+            <option value="6">C1 (6)</option>
+            <option value="5">C2 (5)</option>
+            <option value="4">D (4)</option>
+            <option value="0">E (0)</option>
+          </select>
+        </div>
+
+        <div class="subject-row">
+          <div>
+            <div class="subject-label">Subject 4 <span>e.g. English</span></div>
+          </div>
+          <select id="s4" onchange="onGradeChange(this)" aria-label="Subject 4 grade">
+            <option value="">-- Grade --</option>
+            <option value="10">A1 (10)</option>
+            <option value="9">A2 (9)</option>
+            <option value="8">B1 (8)</option>
+            <option value="7">B2 (7)</option>
+            <option value="6">C1 (6)</option>
+            <option value="5">C2 (5)</option>
+            <option value="4">D (4)</option>
+            <option value="0">E (0)</option>
+          </select>
+        </div>
+
+        <div class="subject-row">
+          <div>
+            <div class="subject-label">Subject 5 <span>e.g. Hindi / Language</span></div>
+          </div>
+          <select id="s5" onchange="onGradeChange(this)" aria-label="Subject 5 grade">
+            <option value="">-- Grade --</option>
+            <option value="10">A1 (10)</option>
+            <option value="9">A2 (9)</option>
+            <option value="8">B1 (8)</option>
+            <option value="7">B2 (7)</option>
+            <option value="6">C1 (6)</option>
+            <option value="5">C2 (5)</option>
+            <option value="4">D (4)</option>
+            <option value="0">E (0)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="calculate()">Calculate Results</button>
+        <button class="btn btn-reset" onclick="resetCalc()">Reset</button>
+      </div>
+
+      <div id="error-msg" role="alert">Please select grades for all 5 subjects before calculating.</div>
+    </div>
+
+    <!-- RESULTS CARD -->
+    <div class="card" id="results" aria-live="polite">
+      <div class="result-header">Your Results</div>
+
+      <div class="result-grid">
+        <div class="result-box">
+          <div class="val" id="res-cgpa">--</div>
+          <div class="lbl">CGPA</div>
+        </div>
+        <div class="result-box accent">
+          <div class="val" id="res-pct">--</div>
+          <div class="lbl">Percentage</div>
+        </div>
+      </div>
+
+      <div class="division-box" id="div-box">
+        <div class="division-icon" id="div-icon">-</div>
+        <div class="division-text">
+          <div class="div-name" id="div-name">--</div>
+          <div class="div-sub" id="div-sub">--</div>
+        </div>
+      </div>
+
+      <p class="disclaimer">* Approximate percentage as per CBSE official formula (CGPA x 9.5)</p>
+
+      <button class="btn-copy" id="copy-btn" onclick="copyResults()">
+        Copy Results to Clipboard
+      </button>
+    </div>
+
+    <!-- INFO SECTION (SEO content) -->
+    <div class="card info-section">
+      <h2>How to Calculate CBSE CGPA to Percentage</h2>
+      <p>
+        CBSE (Central Board of Secondary Education) uses a grading system for Class 10
+        board examinations. Each grade corresponds to a specific Grade Point:
+      </p>
+      <ul>
+        <li>Add up the Grade Points for your best 5 main subjects</li>
+        <li>Divide the total by 5 to get your CGPA</li>
+        <li>Multiply your CGPA by 9.5 to get the approximate percentage</li>
+      </ul>
+      <p style="margin-top: 10px;">
+        <strong>Example:</strong> If your grades are A2, B1, A1, B2, A2 (9+8+10+7+9 = 43),
+        your CGPA = 43/5 = 8.6, and Percentage = 8.6 x 9.5 = 81.70%
+      </p>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM AD -->
+  <div class="ad-wrap" style="border-top:1px solid var(--border); border-bottom:none; margin-top:auto;">
+    <div>
+      <div class="ad-label">ADVERTISEMENT</div>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-7671968266074650"
+           data-ad-slot="3608003282"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </div>
+
+  <footer>
+    <p>CBSE Grade Calculator &mdash; Based on official CBSE grading formula.</p>
+    <p style="margin-top:6px;">Not affiliated with CBSE. For reference use only.</p>
+  </footer>
+
+  <script>
+    var gradeMap = { '10':'A1', '9':'A2', '8':'B1', '7':'B2', '6':'C1', '5':'C2', '4':'D', '0':'E' };
+
+    function onGradeChange(sel) {
+      if (sel.value !== '') {
+        sel.classList.add('selected');
+      } else {
+        sel.classList.remove('selected');
+      }
+      document.getElementById('error-msg').style.display = 'none';
+    }
+
+    function calculate() {
+      var ids = ['s1','s2','s3','s4','s5'];
+      var points = [];
+      var allFilled = true;
+
+      for (var i = 0; i < ids.length; i++) {
+        var val = document.getElementById(ids[i]).value;
+        if (val === '') { allFilled = false; break; }
+        points.push(parseFloat(val));
+      }
+
+      if (!allFilled) {
+        var err = document.getElementById('error-msg');
+        err.style.display = 'block';
+        err.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      document.getElementById('error-msg').style.display = 'none';
+
+      var total = points.reduce(function(a,b){ return a+b; }, 0);
+      var cgpa = total / 5;
+      var pct  = cgpa * 9.5;
+
+      document.getElementById('res-cgpa').textContent = cgpa.toFixed(2);
+      document.getElementById('res-pct').textContent  = pct.toFixed(2) + '%';
+
+      // Division
+      var divBox  = document.getElementById('div-box');
+      var divIcon = document.getElementById('div-icon');
+      var divName = document.getElementById('div-name');
+      var divSub  = document.getElementById('div-sub');
+
+      divBox.className = 'division-box';
+
+      if (pct >= 75) {
+        divBox.classList.add('distinction');
+        divIcon.textContent = 'D';
+        divName.textContent = 'First Division with Distinction';
+        divSub.textContent  = 'Outstanding performance! Percentage: ' + pct.toFixed(2) + '%';
+      } else if (pct >= 60) {
+        divBox.classList.add('first');
+        divIcon.textContent = '1';
+        divName.textContent = 'First Division';
+        divSub.textContent  = 'Excellent result! Percentage: ' + pct.toFixed(2) + '%';
+      } else if (pct >= 45) {
+        divBox.classList.add('second');
+        divIcon.textContent = '2';
+        divName.textContent = 'Second Division';
+        divSub.textContent  = 'Good effort! Percentage: ' + pct.toFixed(2) + '%';
+      } else {
+        divBox.classList.add('pass');
+        divIcon.textContent = 'P';
+        divName.textContent = 'Pass';
+        divSub.textContent  = 'Passed! Percentage: ' + pct.toFixed(2) + '%';
+      }
+
+      var resultsEl = document.getElementById('results');
+      resultsEl.style.display = 'block';
+      resultsEl.style.animation = 'none';
+      void resultsEl.offsetHeight; // reflow
+      resultsEl.style.animation = '';
+      resultsEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      document.getElementById('copy-btn').textContent = 'Copy Results to Clipboard';
+    }
+
+    function resetCalc() {
+      ['s1','s2','s3','s4','s5'].forEach(function(id){
+        var el = document.getElementById(id);
+        el.value = '';
+        el.classList.remove('selected');
+      });
+      document.getElementById('results').style.display = 'none';
+      document.getElementById('error-msg').style.display = 'none';
+      document.getElementById('copy-btn').textContent = 'Copy Results to Clipboard';
+    }
+
+    function copyResults() {
+      var cgpa = document.getElementById('res-cgpa').textContent;
+      var pct  = document.getElementById('res-pct').textContent;
+      var div  = document.getElementById('div-name').textContent;
+
+      var text = 'CBSE Class 10 Result\nCGPA: ' + cgpa + '\nPercentage: ' + pct + '\nDivision: ' + div + '\n\nCalculated at cbse-calculator.vercel.app';
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){
+          document.getElementById('copy-btn').textContent = 'Copied to clipboard!';
+          setTimeout(function(){ document.getElementById('copy-btn').textContent = 'Copy Results to Clipboard'; }, 2500);
+        });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        document.getElementById('copy-btn').textContent = 'Copied!';
+        setTimeout(function(){ document.getElementById('copy-btn').textContent = 'Copy Results to Clipboard'; }, 2500);
+      }
+    }
+
+    function toggleRef(btn) {
+      var ref = document.getElementById('grade-ref');
+      var open = ref.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Hide grade points table' : 'View grade points table';
+    }
+  </script>
+
+</body>
+</html>
